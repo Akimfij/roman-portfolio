@@ -175,7 +175,7 @@
     $("#todayLabel").textContent = date.charAt(0).toUpperCase() + date.slice(1);
     const hour = now.getHours();
     const greeting = hour < 5 ? "Доброй ночи" : hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
-    $("#overviewGreeting").innerHTML = `${greeting}, Роман <span aria-hidden="true">👋</span>`;
+    $("#overviewGreeting").innerHTML = `${greeting}, Демьян <span aria-hidden="true">👋</span>`;
   }
 
   function renderStats() {
