@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocPilot — AI-ассистент по документам · демо</title>
+  <meta name="description" content="DocPilot — работающее демо RAG-ассистента: отвечает на вопросы по загруженным документам, ссылается на источники и поддерживает локальную LLM.">
+  <meta name="theme-color" content="#181737">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#questionInput">Перейти к вопросу</a>
+  <div class="demo-bar">
+    <a class="demo-bar__back" href="../../index.html#work"><span aria-hidden="true">←</span> В портфолио</a>
+    <span class="demo-bar__name"><b>DocPilot</b> · AI-ассистент по документам</span>
+    <span class="demo-bar__hint"><i></i> база знаний вымышленная · демо технологии</span>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="База знаний">
+      <div class="sidebar__top">
+        <a class="logo" href="../../index.html#work" aria-label="DocPilot — в портфолио">
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.4 9l6.2 2.4-6.2 2.4L12 20l-2.4-6.2L3.4 11.4 9.6 9 12 2.8Z"/><circle cx="18.4" cy="5.3" r="1.4"/></svg></span>
+          <span>DocPilot<span>.</span></span>
+        </a>
+        <p class="logo__tagline">Нейросотрудник по вашей базе знаний</p>
+      </div>
+
+      <div class="kb-head">
+        <div class="kb-head__label">База знаний</div>
+        <span class="kb-head__count" id="kbCount">4 документа</span>
+      </div>
+      <div class="doc-list" id="docList" aria-label="Загруженные документы">
+        <div class="doc-skeleton"></div><div class="doc-skeleton"></div><div class="doc-skeleton"></div><div class="doc-skeleton"></div>
+      </div>
+
+      <div class="kb-note">
+        <span class="kb-note__icon" aria-hidden="true">✦</span>
+        <p><b>Без магии.</b> Ассистент отвечает только по этим документам, а каждый факт подкрепляет цитатой. Если ответа нет — так и говорит.</p>
+      </div>
+
+      <div class="sidebar__bottom">
+        <div class="sidebar__stat"><span id="chunksCount">23 фрагмента</span><span>·</span><span>поиск BM25</span></div>
+        <a class="sidebar__back" href="../../index.html#work"><span aria-hidden="true">←</span> Вернуться в портфолио</a>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button class="docs-toggle" type="button" id="docsToggle" aria-label="Открыть список документов" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-1.2 5.4-1.2 8 .5 2.6-1.7 5.2-1.7 8-.5v13c-2.8-1.2-5.4-1.2-8 .5-2.6-1.7-5.2-1.7-8-.5v-13ZM12 6v13"/></svg>
+        </button>
+        <div class="topbar__title">
+          <span class="topbar__eyebrow">DocPilot / рабочее пространство</span>
+          <h1>Ассистент по базе знаний</h1>
+        </div>
+        <div class="topbar__actions">
+          <div class="status" id="statusBadge" data-mode="loading" role="status">
+            <span class="status__dot"></span><span class="status__text">Подключаюсь…</span>
+          </div>
+          <button class="clear-btn" type="button" id="clearChatBtn" title="Начать разговор заново">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.6 15a8 8 0 0 0 13-2M18.4 9a8 8 0 0 0-13 2"/></svg>
+            <span>Очистить</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-inner">
+          <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+            <div class="welcome__badge"><span class="orb" aria-hidden="true">✦</span> RAG-ассистент по вашим документам</div>
+            <h2 id="welcomeTitle">Спросите — найду ответ <em>в документах.</em></h2>
+            <p class="welcome__lead">Опираюсь только на загруженную базу знаний, показываю цитаты и не придумываю условия. Попробуйте один из вопросов или задайте свой.</p>
+
+            <div class="suggestions" id="suggestions" aria-label="Примеры вопросов">
+              <button class="suggestion" type="button" data-question="Что делать, если клиент просит возврат за курс, который уже начался?">
+                <span class="suggestion__icon suggestion__icon--orange" aria-hidden="true">₽</span>
+                <span class="suggestion__text"><b>Возврат после старта</b><small>что делать, если курс уже начался</small></span>
+                <span class="suggestion__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="Можно ли заморозить обучение и на сколько?">
+                <span class="suggestion__icon suggestion__icon--violet" aria-hidden="true">❄</span>
+                <span class="suggestion__text"><b>Заморозка обучения</b><small>можно ли, на какой срок и сколько раз</small></span>
+                <span class="suggestion__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="Сколько времени хранятся записи разговоров?">
+                <span class="suggestion__icon suggestion__icon--mint" aria-hidden="true">◷</span>
+                <span class="suggestion__text"><b>Хранение записей</b><small>вебинары, чаты и звонки в поддержку</small></span>
+                <span class="suggestion__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="Какие часы работы поддержки и как быстро отвечаете?">
+                <span class="suggestion__icon suggestion__icon--peach" aria-hidden="true">✦</span>
+                <span class="suggestion__text"><b>Поддержка студентов</b><small>график работы и скорость ответа</small></span>
+                <span class="suggestion__arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="welcome__meta">
+              <span><i class="meta-dot meta-dot--violet"></i> ответы с цитатами</span>
+              <span><i class="meta-dot meta-dot--mint"></i> <span id="docCountMeta">4 документа</span> · <span id="chunkCountMeta">23 фрагмента</span></span>
+              <span><i class="meta-dot meta-dot--orange"></i> можно подключить локальную LLM</span>
+            </div>
+          </section>
+
+          <div class="messages" id="messages" aria-live="polite" aria-label="История диалога"></div>
+        </div>
+      </div>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="askForm" autocomplete="off">
+          <label class="sr-only" for="questionInput">Ваш вопрос по документам</label>
+          <textarea id="questionInput" name="question" rows="1" maxlength="1000" placeholder="Например: можно ли перенести обучение на следующий поток?"></textarea>
+          <button class="send-btn" type="submit" id="sendBtn" aria-label="Отправить вопрос">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+        </form>
+        <p class="composer-note"><span class="composer-note__dot"></span> DocPilot отвечает по загруженным документам и может ошибаться. Проверяйте цитаты — они раскрываются по клику.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><style>.app,.demo-bar{display:none}</style><p style="padding:24px;font-family:sans-serif">Для работы DocPilot включите JavaScript. Документы демо лежат в projects/docpilot/data/docs.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadDesk — мини-CRM для заявок · демо</title>
+  <meta name="description" content="LeadDesk — работающее демо лёгкой CRM: обзор, заявки, канбан, заметки и экспорт CSV. Данные хранятся в вашем браузере.">
+  <meta name="theme-color" content="#13231d">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#appMain">Перейти к содержимому</a>
+
+  <div class="demo-bar">
+    <a class="demo-bar__back" href="../../index.html#work"><span aria-hidden="true">←</span> В портфолио</a>
+    <span class="demo-bar__name"><b>LeadDesk</b> · работающее демо мини-CRM</span>
+    <span class="demo-bar__hint">Данные хранятся локально в вашем браузере</span>
+  </div>
+
+  <div class="app" id="app">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Боковое меню">
+      <div class="sidebar__top">
+        <a class="logo" href="#overview" aria-label="LeadDesk, обзор"><span class="logo__mark" aria-hidden="true">L</span><span>LeadDesk<span class="logo__dot">.</span></span></a>
+        <button class="sidebar__close" type="button" aria-label="Закрыть меню" data-sidebar-close>×</button>
+      </div>
+
+      <div class="workspace">
+        <span class="workspace__icon" aria-hidden="true">Р</span>
+        <div><span class="workspace__label">рабочее пространство</span><b>Студия Романа</b></div>
+        <span class="workspace__chevron" aria-hidden="true">⌄</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Разделы CRM">
+        <button class="side-link is-active" type="button" data-view="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Обзор</span>
+        </button>
+        <button class="side-link" type="button" data-view="leads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <span>Заявки</span><span class="side-count" id="navLeadsCount">12</span>
+        </button>
+        <button class="side-link" type="button" data-view="board">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>
+          <span>Канбан</span>
+        </button>
+        <button class="side-link side-link--muted" type="button" data-view="analytics" disabled title="В этой демо-версии недоступно">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>
+          <span>Аналитика</span><span class="side-soon">скоро</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__tip">
+        <span class="sidebar__tip-star" aria-hidden="true">✦</span>
+        <b>Это демо.</b> Попробуйте добавить заявку, перетащить карточку на канбане или сменить статус в карточке клиента.
+      </div>
+
+      <div class="sidebar__bottom">
+        <button class="side-ghost" type="button" id="resetBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 15a8 8 0 0 0 13-2M18.5 9a8 8 0 0 0-13 2"/></svg>
+          Сбросить демо-данные
+        </button>
+        <a class="side-ghost" href="../../index.html#work">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Вернуться в портфолио
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false" data-sidebar-open>
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar__title">
+          <span class="topbar__eyebrow">Рабочее пространство</span>
+          <h1 id="pageTitle">Обзор</h1>
+        </div>
+        <div class="topbar__actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <span class="sr-only">Поиск по заявкам</span>
+            <input id="searchInput" type="search" placeholder="Имя, услуга, источник…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="btn btn--ghost" type="button" id="exportBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            <span>Экспорт CSV</span>
+          </button>
+          <button class="btn btn--primary" type="button" id="newLeadBtn"><span aria-hidden="true">＋</span> Новая заявка</button>
+        </div>
+      </header>
+
+      <main class="content" id="appMain">
+        <!-- ============ OVERVIEW ============ -->
+        <section class="view" data-view-panel="overview" aria-labelledby="overviewGreeting">
+          <div class="welcome">
+            <div>
+              <p class="welcome__date" id="todayLabel">Сегодня</p>
+              <h2 class="welcome__title" id="overviewGreeting">Добрый день, Роман <span aria-hidden="true">👋</span></h2>
+              <p class="welcome__sub">Коротко о том, что происходит с заявками. Всё живёт прямо здесь — попробуйте изменить статус или добавить новую.</p>
+            </div>
+            <div class="welcome__chips" aria-label="Подсказки по демо">
+              <span><i class="chip-dot chip-dot--green"></i> автосохранение включено</span>
+              <span><i class="chip-dot chip-dot--orange"></i> данные — только в этом браузере</span>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Ключевые показатели">
+            <article class="stat-card stat-card--orange">
+              <div class="stat-card__top"><span class="stat-card__label">Новые заявки</span><span class="stat-card__icon" aria-hidden="true">✦</span></div>
+              <strong class="stat-card__value" id="statNew">0</strong>
+              <span class="stat-card__hint" id="statNewHint">Ждут первого ответа</span>
+            </article>
+            <article class="stat-card stat-card--lime">
+              <div class="stat-card__top"><span class="stat-card__label">В работе</span><span class="stat-card__icon" aria-hidden="true">◷</span></div>
+              <strong class="stat-card__value" id="statActive">0</strong>
+              <span class="stat-card__hint" id="statActiveHint">В работе и ожидании</span>
+            </article>
+            <article class="stat-card stat-card--ink">
+              <div class="stat-card__top"><span class="stat-card__label">Закрыто успешно</span><span class="stat-card__icon" aria-hidden="true">✓</span></div>
+              <strong class="stat-card__value" id="statWon">0</strong>
+              <span class="stat-card__hint" id="statWonHint">Сумма — 0 ₽</span>
+            </article>
+            <article class="stat-card stat-card--paper">
+              <div class="stat-card__top"><span class="stat-card__label">Конверсия</span><span class="stat-card__icon" aria-hidden="true">%</span></div>
+              <strong class="stat-card__value" id="statConversion">0%</strong>
+              <span class="stat-card__hint" id="statConversionHint">Успешных среди закрытых</span>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel chart-panel">
+              <div class="panel__head">
+                <div><h3>Поток заявок</h3><p>Сколько заявок появилось за последние 7 дней</p></div>
+                <span class="legend"><i></i> заявки</span>
+              </div>
+              <div class="chart" id="activityChart" role="img" aria-label="График количества заявок за последние семь дней"></div>
+            </article>
+
+            <article class="panel pipeline-panel">
+              <div class="panel__head">
+                <div><h3>Воронка</h3><p>Где сейчас находятся сделки</p></div>
+              </div>
+              <div class="pipeline" id="pipelineList"></div>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel__head">
+              <div><h3>Последние заявки</h3><p>Свежие обращения за последнее время</p></div>
+              <button class="link-btn" type="button" data-goto-view="leads">Все заявки <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="table-wrap">
+              <table class="leads-table">
+                <thead><tr><th>Клиент</th><th>Запрос</th><th>Источник</th><th>Бюджет</th><th>Статус</th><th>Создана</th></tr></thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ LEADS ============ -->
+        <section class="view" data-view-panel="leads" hidden aria-labelledby="leadsTitle">
+          <div class="view-head">
+            <div><p class="view-head__eyebrow">Все обращения</p><h2 id="leadsTitle">Заявки</h2><p class="view-head__sub" id="leadsSummary">0 заявок</p></div>
+          </div>
+          <div class="filter-row">
+            <div class="filter-tabs" id="filterTabs" role="group" aria-label="Фильтр по статусу"></div>
+            <div class="filter-note"><span id="filteredCount">0</span> из <span id="totalCount">0</span> заявок</div>
+          </div>
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table class="leads-table leads-table--full">
+                <thead><tr><th>Клиент</th><th>Запрос</th><th>Источник</th><th>Бюджет</th><th>Статус</th><th>Создана</th><th><span class="sr-only">Действия</span></th></tr></thead>
+                <tbody id="leadsBody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="leadsEmpty" hidden>
+              <div class="empty__art" aria-hidden="true">⌕</div>
+              <h3>Ничего не найдено</h3>
+              <p>Попробуйте изменить запрос или выбрать другой статус.</p>
+              <button class="btn btn--ghost" type="button" id="clearFiltersBtn">Сбросить фильтры</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BOARD ============ -->
+        <section class="view" data-view-panel="board" hidden aria-labelledby="boardTitle">
+          <div class="view-head">
+            <div><p class="view-head__eyebrow">Воронка продаж</p><h2 id="boardTitle">Канбан</h2><p class="view-head__sub">Перетаскивайте карточки между колонками — статус обновится и сохранится. На телефоне откройте карточку и смените статус в форме.</p></div>
+            <button class="btn btn--primary" type="button" id="newLeadBtnBoard"><span aria-hidden="true">＋</span> Новая заявка</button>
+          </div>
+          <div class="board-scroll">
+            <div class="board" id="board"></div>
+          </div>
+          <p class="board-hint"><span aria-hidden="true">↔</span> Колонки можно прокручивать по горизонтали</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ DRAWER ============ -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="leadDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer__head">
+      <div><span class="drawer__eyebrow" id="drawerEyebrow">Карточка заявки</span><h2 id="drawerTitle">Новая заявка</h2></div>
+      <button class="icon-btn" type="button" id="drawerClose" aria-label="Закрыть карточку">×</button>
+    </div>
+    <div class="drawer__body">
+      <form id="leadForm" novalidate>
+        <input type="hidden" id="leadId">
+        <div class="form-row">
+          <label class="field field--wide"><span>Имя клиента <b>*</b></span><input id="fieldName" name="name" type="text" placeholder="Например, Анна Смирнова" autocomplete="off" required></label>
+        </div>
+        <div class="form-row form-row--2">
+          <label class="field"><span>Контакт <b>*</b></span><input id="fieldContact" name="contact" type="text" placeholder="@username или +7…" autocomplete="off" required></label>
+          <label class="field"><span>Бюджет, ₽</span><input id="fieldBudget" name="budget" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+        </div>
+        <div class="form-row form-row--2">
+          <label class="field"><span>Услуга</span><input id="fieldService" name="service" type="text" placeholder="Лендинг, бот, автоматизация…" autocomplete="off"></label>
+          <label class="field"><span>Источник</span><select id="fieldSource" name="source"></select></label>
+        </div>
+        <div class="form-row form-row--2">
+          <label class="field"><span>Статус</span><select id="fieldStatus" name="status"></select></label>
+          <label class="field"><span>Следующий контакт</span><input id="fieldNext" name="nextContact" type="date"></label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="drawer__actions">
+          <button class="btn btn--danger-ghost" type="button" id="deleteLeadBtn" hidden>Удалить</button>
+          <span class="drawer__actions-spacer"></span>
+          <button class="btn btn--ghost" type="button" id="cancelDrawerBtn">Отмена</button>
+          <button class="btn btn--primary" type="submit" id="saveLeadBtn">Сохранить</button>
+        </div>
+      </form>
+
+      <section class="notes" id="notesSection" hidden aria-labelledby="notesTitle">
+        <div class="notes__head"><h3 id="notesTitle">Заметки по клиенту</h3><span id="notesCount">0</span></div>
+        <div class="notes__timeline" id="notesList"></div>
+        <div class="notes__add">
+          <label class="sr-only" for="noteInput">Новая заметка</label>
+          <textarea id="noteInput" rows="2" placeholder="Например: созвонились, отправил смету…"></textarea>
+          <button class="btn btn--ghost" type="button" id="addNoteBtn">Добавить заметку</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="noscript"><h1>LeadDesk — демо мини-CRM</h1><p>Для работы интерактивного демо включите JavaScript. Исходники и описание — в README.</p></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VacancyRadar — открытые вакансии в одном дашборде · демо</title>
+  <meta name="description" content="Работающее демо автоматизации: сбор открытых вакансий, аналитика, поиск, выгрузка Excel/CSV и дайджест для Telegram.">
+  <meta name="theme-color" content="#0e2028">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#vacancies">Перейти к вакансиям</a>
+  <div class="demo-bar">
+    <a class="demo-bar__back" href="../../index.html#work"><span aria-hidden="true">←</span> В портфолио</a>
+    <span class="demo-bar__name"><b>VacancyRadar</b> · интерактивный дашборд автоматизации</span>
+    <span class="demo-bar__hint"><i></i> снимок данных · не live-поток</span>
+  </div>
+
+  <div class="dark-top">
+    <header class="topbar container">
+      <a class="logo" href="#top" id="top" aria-label="VacancyRadar, наверх">
+        <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Vacancy<span>Radar</span></span>
+      </a>
+      <nav class="topnav" aria-label="Навигация по дашборду">
+        <a href="#analytics">Аналитика</a>
+        <a href="#vacancies">Вакансии</a>
+        <a href="#method">Как это работает</a>
+      </nav>
+      <a class="topbar__download" href="data/vacancies.xlsx" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        Скачать XLSX
+      </a>
+    </header>
+
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <div class="hero__eyebrow"><span class="pulse-dot"></span> открытые данные · срез от <time id="snapshotDate">24.12.2026</time></div>
+        <h1 id="heroTitle">Рынок труда<br>в реальном <span>фокусе.</span></h1>
+        <p class="hero__lead">VacancyRadar собирает вакансии из открытых источников, приводит их к одному виду и показывает главное за несколько секунд. В этом срезе — запрос <strong>«Python»</strong>.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#vacancies">Смотреть вакансии <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--outline" href="data/vacancies.xlsx" download>Скачать таблицу <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero__sources" aria-label="Источники данных">
+          <span><i class="src-dot src-dot--orange"></i> Работа России <b id="heroTrudCount">100</b></span>
+          <span><i class="src-dot src-dot--blue"></i> Хабр Карьера <b id="heroHabrCount">50</b></span>
+        </div>
+      </div>
+
+      <div class="radar-wrap" aria-hidden="true">
+        <div class="radar">
+          <div class="radar__ring radar__ring--1"></div>
+          <div class="radar__ring radar__ring--2"></div>
+          <div class="radar__ring radar__ring--3"></div>
+          <div class="radar__ring radar__ring--4"></div>
+          <div class="radar__axis radar__axis--x"></div>
+          <div class="radar__axis radar__axis--y"></div>
+          <div class="radar__sweep"></div>
+          <span class="radar__dot radar__dot--1"></span>
+          <span class="radar__dot radar__dot--2"></span>
+          <span class="radar__dot radar__dot--3"></span>
+          <span class="radar__dot radar__dot--4"></span>
+          <span class="radar__dot radar__dot--5"></span>
+          <div class="radar__center"><strong id="radarCount">150</strong><span>вакансий<br>в срезе</span></div>
+        </div>
+        <div class="radar-tag radar-tag--top"><i></i> данных: <b>2 источника</b></div>
+        <div class="radar-tag radar-tag--bottom"><i></i> обновление: <b>по расписанию</b></div>
+      </div>
+    </section>
+  </div>
+
+  <main class="container">
+    <section class="kpis" aria-label="Ключевые показатели среза">
+      <article class="kpi kpi--orange">
+        <div class="kpi__top"><span>Вакансий в срезе</span><span class="kpi__icon" aria-hidden="true">≡</span></div>
+        <strong class="kpi__value" id="kpiTotal">150</strong>
+        <p class="kpi__hint" id="kpiTotalHint">100 из «Работы России» + 50 с Хабр Карьеры</p>
+      </article>
+      <article class="kpi kpi--lime">
+        <div class="kpi__top"><span>Можно удалённо</span><span class="kpi__icon" aria-hidden="true">⌁</span></div>
+        <strong class="kpi__value" id="kpiRemote">34</strong>
+        <p class="kpi__hint" id="kpiRemoteHint">23% от всех вакансий среза</p>
+      </article>
+      <article class="kpi kpi--paper">
+        <div class="kpi__top"><span>Медиана по зарплатам</span><span class="kpi__icon" aria-hidden="true">₽</span></div>
+        <strong class="kpi__value kpi__value--money" id="kpiMedian">73 750 ₽</strong>
+        <p class="kpi__hint" id="kpiMedianHint">По 116 вакансиям, где указана сумма</p>
+      </article>
+      <article class="kpi kpi--dark">
+        <div class="kpi__top"><span>Навык №1</span><span class="kpi__icon" aria-hidden="true">★</span></div>
+        <strong class="kpi__value kpi__value--word" id="kpiSkill">Python</strong>
+        <p class="kpi__hint" id="kpiSkillHint">135 упоминаний · дальше SQL (46)</p>
+      </article>
+    </section>
+
+    <section class="analytics-grid" id="analytics" aria-label="Аналитика среза">
+      <article class="panel skills-panel">
+        <div class="panel__head">
+          <div><span class="panel__kicker">чаще всего просят</span><h2>Топ навыков</h2></div>
+          <span class="panel__badge">по текстам вакансий</span>
+        </div>
+        <div class="skill-list" id="skillList"></div>
+        <p class="panel__note">Навыки извлекаются из названий, требований и описаний. Это ориентир по упоминаниям, а не рейтинг зарплат.</p>
+      </article>
+
+      <div class="analytics-side">
+        <article class="panel sources-panel">
+          <div class="panel__head">
+            <div><span class="panel__kicker">откуда данные</span><h2>Источники</h2></div>
+            <span class="panel__badge">открытые</span>
+          </div>
+          <div class="source-stack" id="sourceStack"></div>
+          <div class="privacy-note">
+            <span class="privacy-note__icon" aria-hidden="true">✓</span>
+            <p><b>Только публичные поля вакансий.</b> Телефоны, e-mail и контактные лица не сохраняются в выгрузке.</p>
+          </div>
+        </article>
+
+        <article class="digest-card">
+          <div class="digest-card__head">
+            <div class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2L11 20l3-4.5 5.5-8.5L8 13.2"/></svg></div>
+            <div><b>Telegram-дайджест</b><span>как выглядит уведомление по расписанию</span></div>
+            <button class="digest-copy" type="button" id="copyDigestBtn" aria-label="Скопировать текст дайджеста">Копировать</button>
+          </div>
+          <div class="digest-preview" id="digestPreview">Загружаем дайджест…</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel vacancies-panel" id="vacancies" aria-labelledby="vacanciesTitle">
+      <div class="vacancies-head">
+        <div><span class="panel__kicker">база среза</span><h2 id="vacanciesTitle">Вакансии</h2><p id="vacanciesSub">Свежие публикации из двух источников — с поиском и фильтрами.</p></div>
+        <div class="vacancies-head__downloads">
+          <a class="btn btn--ghost btn--sm" href="data/vacancies.csv" download>CSV <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--dark btn--sm" href="data/vacancies.xlsx" download>Excel <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="filters" role="search" aria-label="Фильтр вакансий">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span class="sr-only">Поиск по вакансиям</span>
+          <input id="searchInput" type="search" placeholder="Должность, компания, навык…" autocomplete="off">
+        </label>
+        <label class="select-wrap"><span class="sr-only">Источник</span><select id="sourceFilter"><option value="all">Все источники</option><option value="trudvsem">Работа России</option><option value="habr">Хабр Карьера</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Сортировка</span><select id="sortSelect"><option value="new">Сначала новые</option><option value="salary">Сначала с зарплатой</option></select></label>
+        <label class="check"><input id="remoteOnly" type="checkbox"><span class="check__box" aria-hidden="true"></span>Удалённо</label>
+        <label class="check"><input id="salaryOnly" type="checkbox"><span class="check__box" aria-hidden="true"></span>С указанной зарплатой</label>
+        <button class="reset-btn" type="button" id="resetFilters" hidden>Сбросить</button>
+      </div>
+
+      <div class="results-bar"><span id="resultsCount">Показано 10 из 150 вакансий</span><span class="results-bar__meta">данные снимка · ссылки ведут на первоисточники</span></div>
+
+      <div class="vacancy-list" id="vacancyList" aria-live="polite"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty__art" aria-hidden="true">⌕</div>
+        <h3>Ничего не нашлось</h3>
+        <p>Попробуйте изменить запрос или снять часть фильтров.</p>
+        <button class="btn btn--dark btn--sm" type="button" id="emptyResetBtn">Сбросить фильтры</button>
+      </div>
+
+      <div class="load-more" id="loadMoreWrap">
+        <button class="btn btn--dark" type="button" id="loadMoreBtn">Показать ещё</button>
+        <span id="shownCount"></span>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="methodTitle">
+      <div class="method__head">
+        <span class="panel__kicker">под капотом</span>
+        <h2 id="methodTitle">Из сырых данных — <br>в понятную картину.</h2>
+      </div>
+      <div class="method-grid">
+        <article class="method-step"><span class="method-step__num">01</span><h3>Собираем</h3><p>Официальное открытое API «Работа России» и публичная RSS-лента «Хабр Карьеры». Без обхода капчи, чужих аккаунтов и «серых» источников.</p></article>
+        <article class="method-step"><span class="method-step__num">02</span><h3>Нормализуем</h3><p>Приводим к единой схеме: зарплата «от/до», регион, формат работы, дата, навыки. Контакты и персональные данные не выгружаем.</p></article>
+        <article class="method-step"><span class="method-step__num">03</span><h3>Отдаём результат</h3><p>Сводка, поиск и фильтры на странице, файлы JSON / CSV / Excel и короткий дайджест для Telegram. Запускать можно по расписанию.</p></article>
+      </div>
+      <div class="limits">
+        <span class="limits__mark" aria-hidden="true">i</span>
+        <p><b>Честно об ограничениях:</b> это демо-снимок, а не live-мониторинг. Зарплаты указаны работодателями; медиана считается по тем вакансиям, где сумма есть, и не является прогнозом дохода. API и RSS могут менять условия — перед коммерческим использованием проверьте правила источников.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__brand" href="../../index.html#work"><span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span> VacancyRadar <small>демо-проект портфолио</small></a>
+      <span>Данные на <time id="footerDate">24.12.2026</time> · Python · сформировано скриптом <code>radar.py</code></span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><style>.demo-bar,.dark-top{display:none}</style><p style="padding:24px;font-family:sans-serif">Для интерактивного дашборда включите JavaScript. Сырые файлы доступны по ссылкам: <a href="data/vacancies.xlsx">XLSX</a>, <a href="data/vacancies.csv">CSV</a>.</p></noscript>
+  <script src="dashboard.js"></script>
+</body>
+</html>

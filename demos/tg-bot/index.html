@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZapisBot — Telegram-бот записи клиентов · демо</title>
+  <meta name="description" content="Интерактивный прототип Telegram-бота записи в студию: услуга, дата, свободное время, имя, телефон, подтверждение и уведомление администратора.">
+  <meta name="theme-color" content="#eaf2f5">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#simulator">Перейти к демо-боту</a>
+  <div class="demo-bar">
+    <a class="demo-bar__back" href="../../index.html#work"><span aria-hidden="true">←</span> В портфолио</a>
+    <span class="demo-bar__name"><b>ZapisBot</b> · Telegram-бот записи клиентов</span>
+    <span class="demo-bar__hint"><i></i> интерактивный прототип · не реальный Telegram</span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="logo" href="../../index.html#work" aria-label="ZapisBot — в портфолио">
+        <span class="logo__mark" aria-hidden="true">Ф</span>
+        <span class="logo__text">Форма<span> / bot</span></span>
+      </a>
+      <nav class="topnav" aria-label="Навигация по демо">
+        <a href="#simulator">Демо</a><a href="#how">Как устроено</a>
+      </nav>
+      <span class="stack-pill">Python · aiogram 3 · SQLite</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow"><span class="eyebrow__dot"></span> Telegram-бот записи · для мастеров и небольших студий</div>
+          <h1>Клиент записался —<br><span>пока вы заняты.</span></h1>
+          <p class="hero__lead">Бот сам принимает запись в Telegram: показывает услуги и стоимость, предлагает только свободное время, сохраняет заявку и присылает владельцу уведомление.</p>
+          <ul class="hero__list">
+            <li><span>01</span><div><b>Принимает заявки 24/7</b><small>без звонков и переписок вручную</small></div></li>
+            <li><span>02</span><div><b>Не даёт записаться на занятое время</b><small>свободные слоты проверяются перед подтверждением</small></div></li>
+            <li><span>03</span><div><b>Сразу сообщает администратору</b><small>новая запись приходит в рабочий Telegram</small></div></li>
+          </ul>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#simulator">Попробовать сценарий <span aria-hidden="true">↓</span></a>
+            <span class="hero__hint">Запись демо-клиента сохраняется только в вашем браузере</span>
+          </div>
+          <div class="prototype-note"><span aria-hidden="true">i</span><p><b>Перед вами интерактивный прототип.</b> Он повторяет сценарий и логику рабочего бота на aiogram 3. Боевой бот запускается в Telegram после добавления токена BotFather — токенов в репозитории нет.</p></div>
+        </div>
+
+        <div class="simulator" id="simulator" aria-label="Интерактивный прототип Telegram-бота и админ-панель">
+          <div class="phone">
+            <div class="phone__screen">
+              <div class="phone__status"><span>09:41</span><span class="phone__status-icons" aria-hidden="true">▮▮▮ ◉ ▰</span></div>
+              <div class="chat-header">
+                <span class="chat-header__back" aria-hidden="true">‹</span>
+                <span class="chat-header__avatar" aria-hidden="true">Ф</span>
+                <div class="chat-header__who"><b>Студия «Форма»</b><span><i></i> бот · отвечает сразу</span></div>
+                <button class="chat-header__reset" type="button" id="phoneResetBtn" aria-label="Начать сценарий заново" title="Начать заново">↻</button>
+              </div>
+              <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Чат с ботом"></div>
+              <form class="chat-input" id="msgForm" autocomplete="off">
+                <label class="sr-only" for="msgInput">Сообщение боту</label>
+                <input id="msgInput" type="text" maxlength="120" placeholder="Сообщение">
+                <button class="send-btn" type="submit" id="sendBtn" aria-label="Отправить сообщение">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-8-8-4L21 3Z"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="admin-card" aria-label="Что видит администратор">
+            <div class="admin-card__head">
+              <div><span class="admin-card__eyebrow">админ-панель · демо</span><h2>Ближайшие записи</h2></div>
+              <span class="online"><i></i> online</span>
+            </div>
+            <div class="admin-stats">
+              <div><strong id="adminTotal">2</strong><span>записи</span></div>
+              <div><strong id="adminRevenue">6 300 ₽</strong><span>ожидаемая сумма</span></div>
+            </div>
+            <div class="admin-list" id="adminList"></div>
+            <div class="admin-note"><span aria-hidden="true">🔔</span><p>После подтверждения владелец сразу получит уведомление в Telegram. В прототипе оно показано здесь.</p></div>
+            <button class="admin-reset" type="button" id="resetDemoBtn"><span aria-hidden="true">↻</span> Начать сценарий заново</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="how__head"><div><span class="kicker">Что под капотом</span><h2 id="howTitle">Не просто чат,<br>а рабочая логика.</h2></div><p>Бот ведёт клиента по шагам, проверяет данные и хранит записи в базе. Прототип на странице повторяет этот сценарий на JavaScript, а боевой бот написан на Python с aiogram 3.</p></div>
+        <div class="how__grid">
+          <article class="how-card how-card--blue"><span class="how-card__num">01</span><h3>Пошаговый диалог</h3><p>Услуга → дата → время → имя → телефон → подтверждение. Некорректные имя или номер бот переспросит, а не примет как есть.</p><div class="how-card__tags"><span>aiogram 3 FSM</span><span>inline-кнопки</span></div></article>
+          <article class="how-card how-card--lime"><span class="how-card__num">02</span><h3>Свободные слоты</h3><p>Занятое время не попадает в список. Если два клиента одновременно выбирают один слот, второй получит понятное сообщение и сможет выбрать другое время.</p><div class="how-card__tags"><span>SQLite</span><span>UNIQUE-индекс</span><span>SQL</span></div></article>
+          <article class="how-card"><span class="how-card__num">03</span><h3>Уведомление и отмена</h3><p>После подтверждения администратор получает карточку записи: имя, телефон, услугу, дату и время. Клиент может посмотреть и отменить свою запись командой /my.</p><div class="how-card__tags"><span>Telegram API</span><span>роли admin / client</span></div></article>
+          <article class="how-card how-card--dark"><span class="how-card__num">04</span><h3>Без секретов в коде</h3><p>Токен и ID администратора берутся из переменных окружения. В репозитории — только .env.example. Исходники, инструкция запуска и ограничения находятся в проекте.</p><div class="how-card__tags"><span>.env</span><span>README</span><span>тесты</span></div></article>
+        </div>
+        <div class="limits"><span aria-hidden="true">i</span><p><b>Честные ограничения прототипа:</b> это витрина сценария, а не подключённый Telegram-бот. Данные демо-записей хранятся в localStorage вашего браузера; тестовые имена и записи администратора вымышлены. Для реальной записи нужен запуск <code>bot.py</code> с токеном BotFather на компьютере или сервере, который остаётся включённым.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__brand" href="../../index.html#work"><span class="logo__mark" aria-hidden="true">Ф</span> ZapisBot <small>учебный проект портфолио</small></a>
+      <span>Сценарий и интерфейс — демо. Бизнес «Студия «Форма»» и его услуги вымышлены.</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><style>.phone,.admin-card{display:none}.simulator::after{content:"Включите JavaScript, чтобы открыть интерактивный прототип.";display:block;padding:24px;font-family:sans-serif}</style></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

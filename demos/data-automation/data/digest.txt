@@ -1,0 +1,21 @@
+📊 VacancyRadar · запрос «Python»
+Снимок: 2026-12-24
+Найдено: 150 вакансий; удалённо: 34 (23%)
+Медиана по зарплатам, где указана сумма: 73 750 ₽
+Топ навыков: Python (135), SQL (46), Linux (34), PostgreSQL (28), Docker (26), LLM / AI (23)
+
+Свежие вакансии:
+1. Техлид в команду высокоточных цифровых дорожных карт — Navio · Не указан · зарплата не указана
+https://career.habr.com/vacancies/1000164629
+2. Сетевой инженер — ООО "КСК ЭЛКОМ" · Тверская область · от 121 800 ₽
+https://trudvsem.ru/vacancy/card/1166952054609/265cdf58-fe9c-11f1-b620-3924acdb4c62
+3. Методист дополнительного образования (Робототехника) — ГБОУ ДПО ЛНР "ЛИРО" · Луганская Народная Республика · 28 935–50 000 ₽
+https://trudvsem.ru/vacancy/card/1229400014480/458deedc-fea3-11f1-87b4-553838da0982
+4. Бэкенд разработчик Java | Python | Go | C++ — Яндекс · Не указан · зарплата не указана
+https://career.habr.com/vacancies/1000166424
+5. Senior Backend Python Developer — AppRoute · Не указан · зарплата не указана
+https://career.habr.com/vacancies/1000171161
+6. Senior AI Engineer (Python / LLM / AI Agents) — AGIMA · Не указан · зарплата не указана
+https://career.habr.com/vacancies/1000170599
+
+ℹ️ Всего по запросу в открытых данных «Работа России»: 361.
