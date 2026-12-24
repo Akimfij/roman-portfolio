@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   city: "Работаю удалённо",
   contacts: {
     telegram: "https://t.me/aikeyDemian",
-    telegramChannel: "",
+    telegramChannel: "https://t.me/demian_builds",
     kwork: "",
     avito: "",
     flru: "https://www.fl.ru/users/squol2013/",
