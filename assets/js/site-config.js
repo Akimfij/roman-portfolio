@@ -8,11 +8,11 @@ window.SITE_CONFIG = {
   role: "Разработчик · сайты, боты и автоматизация с AI",
   city: "Работаю удалённо",
   contacts: {
-    telegram: "",
+    telegram: "https://t.me/aikeyDemian",
     telegramChannel: "",
     kwork: "",
     avito: "",
-    flru: "",
+    flru: "https://www.fl.ru/users/squol2013/",
     habr: "",
     github: "https://github.com/Akimfij/roman-portfolio",
     email: ""
