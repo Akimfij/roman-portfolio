@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
     avito: "",
     flru: "",
     habr: "",
-    github: "",
+    github: "https://github.com/Akimfij/roman-portfolio",
     email: ""
   },
   pricing: {
