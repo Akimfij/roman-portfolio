@@ -26,7 +26,10 @@
   $$("[data-contact]").forEach((node) => {
     const key = node.dataset.contact;
     const url = normalizeUrl(key, contacts[key]);
-    if (!url) return;
+    if (!url) {
+      if (node.classList.contains("btn")) node.hidden = true;
+      return;
+    }
     node.href = url;
     node.hidden = false;
     if (/^https?:/i.test(url)) {
